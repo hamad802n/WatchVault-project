@@ -9,4 +9,5 @@ urlpatterns = [
     path('watches/', views.watch_list),
     path('watches/create/', views.WatchCreateView.as_view()),
     path('watches/<int:watch_id>/', views.watch_details),
+    path('watches/<int:watch_id>/update/', views.update_watch),
 ]

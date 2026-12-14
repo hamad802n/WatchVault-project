@@ -46,6 +46,20 @@ def watch_details(request, watch_id):
     return render(request,'watch_details.html',{'watch':watch})
 
 
+@login_required
+def update_watch(request, watch_id):
+    watch = Watch.objects.get(id=watch_id)
+    if watch.owner != request.user:
+        return redirect('/watches')
+    if request.method == 'POST':
+        form = WatchForm(request.POST, instance=watch)
+        if form.is_valid():
+            form.save()
+            return redirect('/watches')
+    form = WatchForm(instance=watch)
+    return render(request,'watch_form.html',{'form':form})
+
+
 from django.views.generic import CreateView
 
 class WatchCreateView(LoginRequiredMixin,CreateView):
