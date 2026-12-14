@@ -19,4 +19,9 @@
 
     <a href="/watches/{{watch.id}}/update">Edit Watch</a>
 
+    <form action="/watches/{{watch.id}}/delete/" method='post'>
+        {% csrf_token %}
+        <button>Delete Watch</button>
+    </form>
+
 {% endblock content %}

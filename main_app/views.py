@@ -60,6 +60,15 @@ def update_watch(request, watch_id):
     return render(request,'watch_form.html',{'form':form})
 
 
+@login_required
+def delete_watch(request, watch_id):
+    watch = Watch.objects.get(id=watch_id)
+    if watch.owner != request.user:
+        return redirect('/watches')
+    watch.delete()
+    return redirect('/watches')
+
+
 from django.views.generic import CreateView
 
 class WatchCreateView(LoginRequiredMixin,CreateView):
