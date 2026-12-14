@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>My Watches</h1>
+
+    {% for one_watch in watches %}
+        <p>{{one_watch.brand}} {{one_watch.model}}</p>
+        <a href="/watches/{{one_watch.id}}">See Details</a>
+
+        {% empty %}
+        <p>No Watches Yet</p>
+    {% endfor %}
+
+{% endblock content %}

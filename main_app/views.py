@@ -2,6 +2,8 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
+from .models import Watch
+from .forms import WatchForm
 
 
 def home(request):
@@ -27,3 +29,9 @@ def signup(request):
 @login_required
 def dashboard(request):
     return render(request, 'dashboard.html')
+
+
+@login_required
+def watch_list(request):
+    watches = Watch.objects.filter(owner=request.user)
+    return render(request,'watch_list.html',{'watches':watches})
