@@ -38,6 +38,14 @@ def watch_list(request):
     return render(request,'watch_list.html',{'watches':watches})
 
 
+@login_required
+def watch_details(request, watch_id):
+    watch = Watch.objects.get(id=watch_id)
+    if watch.owner != request.user:
+        return redirect('/watches')
+    return render(request,'watch_details.html',{'watch':watch})
+
+
 from django.views.generic import CreateView
 
 class WatchCreateView(LoginRequiredMixin,CreateView):
