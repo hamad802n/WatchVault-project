@@ -91,3 +91,19 @@ def listing_details(request, listing_id):
     if listing.status == 'closed' and listing.seller != request.user and not request.user.is_staff:
         return redirect('/listings')
     return render(request,'listing_details.html',{'listing':listing})
+
+
+@login_required
+def listing_create(request, watch_id):
+    watch = Watch.objects.get(id=watch_id)
+    if watch.owner != request.user:
+        return redirect('/watches')
+    if request.method == 'POST':
+        form = ListingForm(request.POST)
+        if form.is_valid():
+            form.instance.seller = request.user
+            form.instance.watch = watch
+            form.save()
+            return redirect('/listings')
+    form = ListingForm()
+    return render(request,'listing_form.html',{'form':form,'watch':watch})
