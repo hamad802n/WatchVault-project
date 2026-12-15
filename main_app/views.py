@@ -125,3 +125,18 @@ def delete_listing(request, listing_id):
     if listing.seller == request.user or request.user.is_staff:
         listing.delete()
     return redirect('/listings')
+
+
+@login_required
+def add_service(request, watch_id):
+    watch = Watch.objects.get(id=watch_id)
+    if watch.owner != request.user:
+        return redirect('/watches')
+    if request.method == 'POST':
+        form = ServiceRecordForm(request.POST)
+        if form.is_valid():
+            form.instance.watch = watch
+            form.save()
+            return redirect(f'/watches/{watch.id}')
+    form = ServiceRecordForm()
+    return render(request,'service_form.html',{'form':form,'watch':watch})
