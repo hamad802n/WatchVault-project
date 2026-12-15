@@ -2,8 +2,8 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect, render
-from .models import Watch
-from .forms import WatchForm, SignUpForm
+from .models import Watch, Listing
+from .forms import WatchForm, SignUpForm, ListingForm
 
 
 def home(request):
@@ -79,3 +79,8 @@ class WatchCreateView(LoginRequiredMixin,CreateView):
     def form_valid(self, form):
         form.instance.owner = self.request.user
         return super().form_valid(form)
+
+
+def listing_list(request):
+    listings = Listing.objects.filter(status='active')
+    return render(request,'listing_list.html',{'listings':listings})
