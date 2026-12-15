@@ -84,3 +84,10 @@ class WatchCreateView(LoginRequiredMixin,CreateView):
 def listing_list(request):
     listings = Listing.objects.filter(status='active')
     return render(request,'listing_list.html',{'listings':listings})
+
+
+def listing_details(request, listing_id):
+    listing = Listing.objects.get(id=listing_id)
+    if listing.status == 'closed' and listing.seller != request.user and not request.user.is_staff:
+        return redirect('/listings')
+    return render(request,'listing_details.html',{'listing':listing})

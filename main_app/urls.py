@@ -12,4 +12,5 @@ urlpatterns = [
     path('watches/<int:watch_id>/update/', views.update_watch),
     path('watches/<int:watch_id>/delete/', views.delete_watch),
     path('listings/', views.listing_list),
+    path('listings/<int:listing_id>/', views.listing_details),
 ]
