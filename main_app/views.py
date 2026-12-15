@@ -116,3 +116,11 @@ def close_listing(request, listing_id):
         listing.status = 'closed'
         listing.save()
     return redirect('/listings')
+
+
+@login_required
+def delete_listing(request, listing_id):
+    listing = Listing.objects.get(id=listing_id)
+    if listing.seller == request.user or request.user.is_staff:
+        listing.delete()
+    return redirect('/listings')

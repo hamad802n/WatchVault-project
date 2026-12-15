@@ -30,6 +30,11 @@
                 <button>Close Listing</button>
             </form>
         {% endif %}
+
+        <form action="/listings/{{listing.id}}/delete/" method='post'>
+            {% csrf_token %}
+            <button>Delete Listing</button>
+        </form>
     {% endif %}
 
 {% endblock content %}
