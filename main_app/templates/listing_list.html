@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Marketplace</h1>
+
+    {% for one_listing in listings %}
+        <p>{{one_listing.watch.brand}} {{one_listing.watch.model}}</p>
+        <p>Type: {{one_listing.listing_type}}</p>
+        {% if one_listing.asking_price %}
+            <p>Price: {{one_listing.asking_price}}</p>
+        {% endif %}
+        <p>Seller: {{one_listing.seller.username}}</p>
+        <a href="/listings/{{one_listing.id}}">See Listing</a>
+
+        {% empty %}
+        <p>No Listings Yet</p>
+    {% endfor %}
+
+{% endblock content %}
