@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>{{listing.watch.brand}} {{listing.watch.model}}</h1>
+
+    {% if listing.watch.image_url %}
+        <img src="{{listing.watch.image_url}}" alt="{{listing.watch.brand}} {{listing.watch.model}}" width="300">
+    {% endif %}
+
+    <p>Type: {{listing.listing_type}}</p>
+    {% if listing.asking_price %}
+        <p>Asking Price: {{listing.asking_price}}</p>
+    {% endif %}
+    <p>Status: {{listing.status}}</p>
+    <p>Seller: {{listing.seller.username}}</p>
+    <p>Description: {{listing.description}}</p>
+
+    <h2>Watch Details</h2>
+    <p>Reference Number: {{listing.watch.reference_number}}</p>
+    <p>Movement: {{listing.watch.movement}}</p>
+    <p>Case Size: {{listing.watch.case_size_mm}} mm</p>
+    <p>Case Material: {{listing.watch.case_material}}</p>
+    <p>Condition: {{listing.watch.condition}}</p>
+
+{% endblock content %}
