@@ -1,4 +1,4 @@
-from .models import Watch, Listing
+from .models import Watch, Listing, ServiceRecord
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 
@@ -14,6 +14,14 @@ class ListingForm(forms.ModelForm):
     class Meta:
         model = Listing
         fields = ['listing_type','asking_price','description']
+
+class ServiceRecordForm(forms.ModelForm):
+    class Meta:
+        model = ServiceRecord
+        fields = ['service_date','service_center','cost','description']
+        widgets = {
+            'service_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')
+        }
 
 class SignUpForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
