@@ -1,10 +1,9 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from .models import Watch
-from .forms import WatchForm
+from .forms import WatchForm, SignUpForm
 
 
 def home(request):
@@ -16,13 +15,13 @@ def signup(request):
         return redirect('/dashboard')
 
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = SignUpForm(request.POST)
         if form.is_valid():
             user = form.save()
             login(request, user)
             return redirect('/dashboard')
     else:
-        form = UserCreationForm()
+        form = SignUpForm()
 
     return render(request, 'registration/signup.html', {'form': form})
 
