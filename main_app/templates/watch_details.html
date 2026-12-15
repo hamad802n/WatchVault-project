@@ -18,6 +18,7 @@
     <p>Notes: {{watch.notes}}</p>
 
     <a href="/watches/{{watch.id}}/update">Edit Watch</a>
+    <a href="/watches/{{watch.id}}/listings/create">List This Watch</a>
 
     <form action="/watches/{{watch.id}}/delete/" method='post'>
         {% csrf_token %}
