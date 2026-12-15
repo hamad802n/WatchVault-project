@@ -140,3 +140,12 @@ def add_service(request, watch_id):
             return redirect(f'/watches/{watch.id}')
     form = ServiceRecordForm()
     return render(request,'service_form.html',{'form':form,'watch':watch})
+
+
+@login_required
+def delete_service(request, watch_id, service_id):
+    service = ServiceRecord.objects.get(id=service_id)
+    if service.watch.owner != request.user:
+        return redirect('/watches')
+    service.delete()
+    return redirect(f'/watches/{watch_id}')
