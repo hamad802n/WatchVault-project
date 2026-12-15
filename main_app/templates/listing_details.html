@@ -23,4 +23,13 @@
     <p>Case Material: {{listing.watch.case_material}}</p>
     <p>Condition: {{listing.watch.condition}}</p>
 
+    {% if listing.seller == user or user.is_staff %}
+        {% if listing.status == 'active' %}
+            <form action="/listings/{{listing.id}}/close/" method='post'>
+                {% csrf_token %}
+                <button>Close Listing</button>
+            </form>
+        {% endif %}
+    {% endif %}
+
 {% endblock content %}

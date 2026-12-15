@@ -107,3 +107,12 @@ def listing_create(request, watch_id):
             return redirect('/listings')
     form = ListingForm()
     return render(request,'listing_form.html',{'form':form,'watch':watch})
+
+
+@login_required
+def close_listing(request, listing_id):
+    listing = Listing.objects.get(id=listing_id)
+    if listing.seller == request.user or request.user.is_staff:
+        listing.status = 'closed'
+        listing.save()
+    return redirect('/listings')
