@@ -2,8 +2,8 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect, render
-from .models import Watch, Listing
-from .forms import WatchForm, SignUpForm, ListingForm
+from .models import Watch, Listing, ServiceRecord
+from .forms import WatchForm, SignUpForm, ListingForm, ServiceRecordForm
 
 
 def home(request):
@@ -42,7 +42,8 @@ def watch_details(request, watch_id):
     watch = Watch.objects.get(id=watch_id)
     if watch.owner != request.user:
         return redirect('/watches')
-    return render(request,'watch_details.html',{'watch':watch})
+    services = ServiceRecord.objects.filter(watch=watch)
+    return render(request,'watch_details.html',{'watch':watch,'services':services})
 
 
 @login_required
