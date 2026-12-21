@@ -4,18 +4,28 @@
 {% block content %}
     <h1>{{watch.brand}} {{watch.model}}</h1>
 
-    {% if watch.image_url %}
-        <img src="{{watch.image_url}}" alt="{{watch.brand}} {{watch.model}}" width="300">
-    {% endif %}
+    <div class="details">
+        {% if watch.image_url %}
+            <img src="{{watch.image_url}}" alt="{{watch.brand}} {{watch.model}}">
+        {% endif %}
 
-    <p>Reference Number: {{watch.reference_number}}</p>
-    <p>Movement: {{watch.movement}}</p>
-    <p>Case Size: {{watch.case_size_mm}} mm</p>
-    <p>Case Material: {{watch.case_material}}</p>
-    <p>Purchase Price: {{watch.purchase_price}}</p>
-    <p>Purchase Date: {{watch.purchase_date}}</p>
-    <p>Condition: {{watch.condition}}</p>
-    <p>Notes: {{watch.notes}}</p>
+        <div class="details-info">
+            <p>Reference Number: {{watch.reference_number}}</p>
+            <p>Movement: {{watch.movement}}</p>
+            {% if watch.case_size_mm %}
+                <p>Case Size: {{watch.case_size_mm}} mm</p>
+            {% endif %}
+            <p>Case Material: {{watch.case_material}}</p>
+            {% if watch.purchase_price %}
+                <p>Purchase Price: {{watch.purchase_price}}</p>
+            {% endif %}
+            {% if watch.purchase_date %}
+                <p>Purchase Date: {{watch.purchase_date}}</p>
+            {% endif %}
+            <p>Condition: {{watch.condition}}</p>
+            <p>Notes: {{watch.notes}}</p>
+        </div>
+    </div>
 
     <a href="/watches/{{watch.id}}/update">Edit Watch</a>
     <a href="/watches/{{watch.id}}/listings/create">List This Watch</a>

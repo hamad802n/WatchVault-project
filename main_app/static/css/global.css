@@ -194,3 +194,21 @@ textarea {
     font-size: 0.9rem;
     background-color: #e8e5de;
 }
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    align-items: start;
+}
+
+.details img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.details-info p {
+    margin: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid #dddad3;
+}
