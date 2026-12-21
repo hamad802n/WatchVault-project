@@ -109,3 +109,32 @@ main {
 .new-here p {
     margin: 0 0 28px;
 }
+
+@media (max-width: 800px) {
+    .panels,
+    .step-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        min-height: 45vh;
+        padding: 32px 20px;
+    }
+
+    .panel h1,
+    .panel h2 {
+        font-size: 2.4rem;
+    }
+
+    .steps {
+        padding: 60px 20px;
+    }
+
+    .step {
+        min-height: 0;
+    }
+
+    .step h3 {
+        margin-top: 24px;
+    }
+}
