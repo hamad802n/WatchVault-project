@@ -10,6 +10,10 @@ def home(request):
     return render(request, 'home.html')
 
 
+def guide(request):
+    return render(request,'guide.html')
+
+
 def signup(request):
     if request.user.is_authenticated:
         return redirect('/dashboard')

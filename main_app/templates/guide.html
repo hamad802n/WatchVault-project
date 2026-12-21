@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Watch Guide{% endblock title %}
+
+{% block content %}
+    <h1>Watch Guide</h1>
+    <p>New to watches? This page explains the words we use in simple English.</p>
+
+    <div class="guide">
+        <h2 id="movement">Movement</h2>
+        <p>The movement is what makes the watch run. There are four types:</p>
+        <ul>
+            <li><b>Quartz:</b> runs on a battery. The most common type and the easiest to look after.</li>
+            <li><b>Automatic:</b> has no battery. It winds itself while you move your wrist, and stops if you don't wear it for a few days.</li>
+            <li><b>Manual:</b> has no battery. You wind it by hand by turning the small knob on the side.</li>
+            <li><b>Solar:</b> charges itself from light.</li>
+        </ul>
+        <p>Not sure which one you have? If it needs a new battery every few years, it is quartz.</p>
+    </div>
+
+    <div class="guide">
+        <h2 id="condition">Condition</h2>
+        <p>The condition is how new the watch looks:</p>
+        <ul>
+            <li><b>Mint:</b> looks brand new.</li>
+            <li><b>Excellent:</b> tiny marks that are hard to see.</li>
+            <li><b>Good:</b> normal small scratches from being worn.</li>
+            <li><b>Fair:</b> clear scratches or marks.</li>
+        </ul>
+    </div>
+
+    <div class="guide">
+        <h2 id="case">Case</h2>
+        <p>The case is the body of the watch, the part that holds the glass and the dial.</p>
+        <ul>
+            <li><b>Case size:</b> how wide the case is, in millimetres. You can measure it with a ruler, without the knob on the side.</li>
+            <li><b>Case material:</b> what the case is made of, like steel, gold or plastic.</li>
+        </ul>
+    </div>
+
+    <div class="guide">
+        <h2 id="reference">Reference Number</h2>
+        <p>The code the brand uses for that exact model. You can usually find it on the back of the watch or on its papers. If you can't find it, leave it empty.</p>
+    </div>
+
+    <div class="guide">
+        <h2 id="service">Service</h2>
+        <p>A service is like a check-up for your watch. A watch repair shop checks it, cleans it and fixes what is worn out. Changing a battery also counts, so you can save it here too.</p>
+    </div>
+{% endblock content %}

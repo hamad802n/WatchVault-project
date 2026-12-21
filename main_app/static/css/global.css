@@ -236,3 +236,16 @@ textarea {
 .service p {
     margin: 0 0 8px;
 }
+
+.guide {
+    max-width: 700px;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #dddad3;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.guide h2 {
+    margin-top: 0;
+}
