@@ -16,16 +16,22 @@
             {% endif %}
             <p>Status: {{listing.status}}</p>
             <p>Seller: {{listing.seller.username}}</p>
-            <p>Description: {{listing.description}}</p>
+            {% if listing.description %}
+                <p>Description: {{listing.description}}</p>
+            {% endif %}
 
             <h2>Watch Details</h2>
-            <p>Reference Number: {{listing.watch.reference_number}}</p>
-            <p>Movement: {{listing.watch.movement}}</p>
+            {% if listing.watch.reference_number %}
+                <p>Reference Number: {{listing.watch.reference_number}}</p>
+            {% endif %}
+            <p>Movement: {{listing.watch.movement}} <a href="/guide/#movement">What is this?</a></p>
             {% if listing.watch.case_size_mm %}
                 <p>Case Size: {{listing.watch.case_size_mm}} mm</p>
             {% endif %}
-            <p>Case Material: {{listing.watch.case_material}}</p>
-            <p>Condition: {{listing.watch.condition}}</p>
+            {% if listing.watch.case_material %}
+                <p>Case Material: {{listing.watch.case_material}}</p>
+            {% endif %}
+            <p>Condition: {{listing.watch.condition}} <a href="/guide/#condition">What is this?</a></p>
         </div>
     </div>
 

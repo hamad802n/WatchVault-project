@@ -10,20 +10,26 @@
         {% endif %}
 
         <div class="details-info">
-            <p>Reference Number: {{watch.reference_number}}</p>
-            <p>Movement: {{watch.movement}}</p>
+            {% if watch.reference_number %}
+                <p>Reference Number: {{watch.reference_number}}</p>
+            {% endif %}
+            <p>Movement: {{watch.movement}} <a href="/guide/#movement">What is this?</a></p>
             {% if watch.case_size_mm %}
                 <p>Case Size: {{watch.case_size_mm}} mm</p>
             {% endif %}
-            <p>Case Material: {{watch.case_material}}</p>
+            {% if watch.case_material %}
+                <p>Case Material: {{watch.case_material}}</p>
+            {% endif %}
             {% if watch.purchase_price %}
                 <p>Purchase Price: {{watch.purchase_price}}</p>
             {% endif %}
             {% if watch.purchase_date %}
                 <p>Purchase Date: {{watch.purchase_date}}</p>
             {% endif %}
-            <p>Condition: {{watch.condition}}</p>
-            <p>Notes: {{watch.notes}}</p>
+            <p>Condition: {{watch.condition}} <a href="/guide/#condition">What is this?</a></p>
+            {% if watch.notes %}
+                <p>Notes: {{watch.notes}}</p>
+            {% endif %}
         </div>
     </div>
 
@@ -44,11 +50,13 @@
         {% for service in services %}
             <div class="service">
                 <p>Date: {{service.service_date}}</p>
-                <p>Service Center: {{service.service_center}}</p>
+                <p>Shop: {{service.service_center}}</p>
                 {% if service.cost %}
                     <p>Cost: {{service.cost}}</p>
                 {% endif %}
-                <p>Description: {{service.description}}</p>
+                {% if service.description %}
+                    <p>What was done: {{service.description}}</p>
+                {% endif %}
                 <form action="/watches/{{watch.id}}/services/{{service.id}}/delete/" method='post'>
                     {% csrf_token %}
                     <button class="danger">Delete Service</button>
