@@ -58,3 +58,38 @@ main {
 .steps {
     padding: 90px 54px;
 }
+
+.steps h2 {
+    margin: 0 0 40px;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.step-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.step {
+    min-height: 260px;
+    padding: 16px;
+    background-color: #f6f7f9;
+}
+
+.step span {
+    display: inline-block;
+    padding: 2px 10px;
+    text-transform: uppercase;
+    background-color: #ffffff;
+}
+
+.step h3 {
+    margin: 70px 0 8px;
+    font-size: 1.4rem;
+}
+
+.step p {
+    margin: 0;
+}
