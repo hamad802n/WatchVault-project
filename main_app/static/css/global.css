@@ -26,25 +26,48 @@ a {
 }
 
 nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 20px;
-    padding: 14px 20px;
-    background-color: #1b1b1f;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 18px 54px;
+    border-bottom: 1px solid #e3e3e6;
+    background-color: #ffffff;
 }
 
-nav a {
-    color: #ffffff;
+nav a,
+nav button {
+    font-size: 0.9rem;
+    text-transform: uppercase;
     text-decoration: none;
+    color: #1b1b1f;
 }
 
-nav a:hover {
-    text-decoration: underline;
+nav a:hover,
+nav button:hover {
+    color: #d20c0c;
 }
 
-nav form {
-    margin-left: auto;
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: #d20c0c;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 48px;
+}
+
+.nav-user {
+    display: flex;
+    gap: 24px;
 }
 
 button,
@@ -67,9 +90,11 @@ button:hover,
     background-color: #44444c;
 }
 
-nav button {
-    padding: 6px 14px;
-    border-color: #ffffff;
+nav button,
+nav button:hover {
+    padding: 0;
+    border: none;
+    background-color: transparent;
 }
 
 .danger {
