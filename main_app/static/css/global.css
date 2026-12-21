@@ -24,3 +24,25 @@ h1 {
 a {
     color: #d20c0c;
 }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 20px;
+    background-color: #1b1b1f;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav form {
+    margin-left: auto;
+}
