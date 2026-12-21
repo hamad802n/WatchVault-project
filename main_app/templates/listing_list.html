@@ -14,12 +14,12 @@
                 {% endif %}
                 <div class="card-body">
                     <h2>{{one_listing.watch.brand}} {{one_listing.watch.model}}</h2>
-                    <p>{{one_listing.listing_type}}</p>
+                    <p class="tag">{{one_listing.listing_type}}</p>
                     {% if one_listing.asking_price %}
-                        <p>Price: {{one_listing.asking_price}}</p>
+                        <p class="price">Price: {{one_listing.asking_price}}</p>
                     {% endif %}
                     <p>Seller: {{one_listing.seller.username}}</p>
-                    <a href="/listings/{{one_listing.id}}">See Listing</a>
+                    <a href="/listings/{{one_listing.id}}" class="button">See Listing</a>
                 </div>
             </div>
         {% empty %}
