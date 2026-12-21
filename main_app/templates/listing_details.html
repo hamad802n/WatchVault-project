@@ -44,7 +44,7 @@
                 </form>
             {% endif %}
 
-            <form action="/listings/{{listing.id}}/delete/" method='post'>
+            <form action="/listings/{{listing.id}}/delete/" method='post' onsubmit="return confirm('Delete this listing? You cannot undo this.')">
                 {% csrf_token %}
                 <button class="danger">Delete Listing</button>
             </form>

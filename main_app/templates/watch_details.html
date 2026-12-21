@@ -37,7 +37,7 @@
         <a href="/watches/{{watch.id}}/update" class="button">Edit Watch</a>
         <a href="/watches/{{watch.id}}/listings/create" class="button">List This Watch</a>
 
-        <form action="/watches/{{watch.id}}/delete/" method='post'>
+        <form action="/watches/{{watch.id}}/delete/" method='post' onsubmit="return confirm('Delete this watch? You cannot undo this.')">
             {% csrf_token %}
             <button class="danger">Delete Watch</button>
         </form>
@@ -57,7 +57,7 @@
                 {% if service.description %}
                     <p>What was done: {{service.description}}</p>
                 {% endif %}
-                <form action="/watches/{{watch.id}}/services/{{service.id}}/delete/" method='post'>
+                <form action="/watches/{{watch.id}}/services/{{service.id}}/delete/" method='post' onsubmit="return confirm('Delete this service? You cannot undo this.')">
                     {% csrf_token %}
                     <button class="danger">Delete Service</button>
                 </form>
