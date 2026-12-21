@@ -223,3 +223,16 @@ textarea {
 .services {
     margin-top: 40px;
 }
+
+.service {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid #dddad3;
+    border-left: 4px solid #d20c0c;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+.service p {
+    margin: 0 0 8px;
+}

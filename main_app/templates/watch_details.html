@@ -42,7 +42,7 @@
         <a href="/watches/{{watch.id}}/services/create" class="button">Add Service</a>
 
         {% for service in services %}
-            <div>
+            <div class="service">
                 <p>Date: {{service.service_date}}</p>
                 <p>Service Center: {{service.service_center}}</p>
                 {% if service.cost %}
@@ -51,7 +51,7 @@
                 <p>Description: {{service.description}}</p>
                 <form action="/watches/{{watch.id}}/services/{{service.id}}/delete/" method='post'>
                     {% csrf_token %}
-                    <button>Delete Service</button>
+                    <button class="danger">Delete Service</button>
                 </form>
             </div>
         {% empty %}
