@@ -3,6 +3,7 @@
 
 {% block content %}
     <h1>Marketplace</h1>
+    <p>Watches from other people. <b>For Sale</b> means you can buy it. <b>Service Wanted</b> means the owner needs someone to fix it.</p>
 
     <div class="cards">
         {% for one_listing in listings %}
@@ -14,7 +15,7 @@
                 {% endif %}
                 <div class="card-body">
                     <h2>{{one_listing.watch.brand}} {{one_listing.watch.model}}</h2>
-                    <p class="tag">{{one_listing.listing_type}}</p>
+                    <p class="tag">{% if one_listing.listing_type == 'for-sale' %}For Sale{% else %}Service Wanted{% endif %}</p>
                     {% if one_listing.asking_price %}
                         <p class="price">Price: {{one_listing.asking_price}}</p>
                     {% endif %}

@@ -10,7 +10,7 @@
         {% endif %}
 
         <div class="details-info">
-            <p>Type: {{listing.listing_type}}</p>
+            <p>Type: {% if listing.listing_type == 'for-sale' %}For Sale{% else %}Service Wanted{% endif %}</p>
             {% if listing.asking_price %}
                 <p class="price">Asking Price: {{listing.asking_price}}</p>
             {% endif %}
