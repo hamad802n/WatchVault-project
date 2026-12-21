@@ -30,17 +30,19 @@
     </div>
 
     {% if listing.seller == user or user.is_staff %}
-        {% if listing.status == 'active' %}
-            <form action="/listings/{{listing.id}}/close/" method='post'>
-                {% csrf_token %}
-                <button>Close Listing</button>
-            </form>
-        {% endif %}
+        <div class="actions">
+            {% if listing.status == 'active' %}
+                <form action="/listings/{{listing.id}}/close/" method='post'>
+                    {% csrf_token %}
+                    <button>Close Listing</button>
+                </form>
+            {% endif %}
 
-        <form action="/listings/{{listing.id}}/delete/" method='post'>
-            {% csrf_token %}
-            <button>Delete Listing</button>
-        </form>
+            <form action="/listings/{{listing.id}}/delete/" method='post'>
+                {% csrf_token %}
+                <button class="danger">Delete Listing</button>
+            </form>
+        </div>
     {% endif %}
 
 {% endblock content %}
