@@ -60,7 +60,8 @@ def update_watch(request, watch_id):
         if form.is_valid():
             form.save()
             return redirect('/watches')
-    form = WatchForm(instance=watch)
+    else:
+        form = WatchForm(instance=watch)
     return render(request,'watch_form.html',{'form':form})
 
 
@@ -110,7 +111,8 @@ def listing_create(request, watch_id):
             form.instance.watch = watch
             form.save()
             return redirect('/listings')
-    form = ListingForm()
+    else:
+        form = ListingForm()
     return render(request,'listing_form.html',{'form':form,'watch':watch})
 
 
@@ -142,7 +144,8 @@ def add_service(request, watch_id):
             form.instance.watch = watch
             form.save()
             return redirect(f'/watches/{watch.id}')
-    form = ServiceRecordForm()
+    else:
+        form = ServiceRecordForm()
     return render(request,'service_form.html',{'form':form,'watch':watch})
 
 
