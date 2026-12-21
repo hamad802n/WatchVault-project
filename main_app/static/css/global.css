@@ -278,3 +278,15 @@ textarea {
 .guide h3 {
     margin-top: 0;
 }
+
+@media (max-width: 1100px) {
+    nav {
+        padding: 14px 20px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 8px 20px;
+    }
+}
