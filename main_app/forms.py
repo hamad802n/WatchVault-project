@@ -52,6 +52,17 @@ class ServiceRecordForm(forms.ModelForm):
         widgets = {
             'service_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')
         }
+        labels = {
+            'service_date': 'Date',
+            'service_center': 'Shop name',
+            'cost': 'Cost (optional)',
+            'description': 'What was done? (optional)'
+        }
+        help_texts = {
+            'service_date': 'The day the watch was fixed or checked.',
+            'service_center': 'The shop or person who worked on the watch.',
+            'description': 'For example: new battery, cleaning or new strap.'
+        }
 
 class SignUpForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
