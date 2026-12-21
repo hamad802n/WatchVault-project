@@ -44,7 +44,8 @@ main {
     font-weight: bold;
 }
 
-.panel a {
+.panel a,
+.new-here a {
     font-weight: bold;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -59,7 +60,8 @@ main {
     padding: 90px 54px;
 }
 
-.steps h2 {
+.steps h2,
+.new-here h2 {
     margin: 0 0 40px;
     font-size: 2.5rem;
     line-height: 1.2;
@@ -92,4 +94,18 @@ main {
 
 .step p {
     margin: 0;
+}
+
+.new-here {
+    padding: 90px 20px;
+    text-align: center;
+    background-color: #f6f7f9;
+}
+
+.new-here h2 {
+    margin-bottom: 12px;
+}
+
+.new-here p {
+    margin: 0 0 28px;
 }
