@@ -4,17 +4,27 @@
 {% block content %}
     <h1>Marketplace</h1>
 
-    {% for one_listing in listings %}
-        <p>{{one_listing.watch.brand}} {{one_listing.watch.model}}</p>
-        <p>Type: {{one_listing.listing_type}}</p>
-        {% if one_listing.asking_price %}
-            <p>Price: {{one_listing.asking_price}}</p>
-        {% endif %}
-        <p>Seller: {{one_listing.seller.username}}</p>
-        <a href="/listings/{{one_listing.id}}">See Listing</a>
-
+    <div class="cards">
+        {% for one_listing in listings %}
+            <div class="card-item">
+                {% if one_listing.watch.image_url %}
+                    <img src="{{one_listing.watch.image_url}}" alt="{{one_listing.watch.brand}} {{one_listing.watch.model}}">
+                {% else %}
+                    <div class="no-image">No Image</div>
+                {% endif %}
+                <div class="card-body">
+                    <h2>{{one_listing.watch.brand}} {{one_listing.watch.model}}</h2>
+                    <p>{{one_listing.listing_type}}</p>
+                    {% if one_listing.asking_price %}
+                        <p>Price: {{one_listing.asking_price}}</p>
+                    {% endif %}
+                    <p>Seller: {{one_listing.seller.username}}</p>
+                    <a href="/listings/{{one_listing.id}}">See Listing</a>
+                </div>
+            </div>
         {% empty %}
-        <p>No Listings Yet</p>
-    {% endfor %}
+            <p>No Listings Yet</p>
+        {% endfor %}
+    </div>
 
 {% endblock content %}
