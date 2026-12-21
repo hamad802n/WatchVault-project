@@ -34,6 +34,16 @@ class ListingForm(forms.ModelForm):
     class Meta:
         model = Listing
         fields = ['listing_type','asking_price','description']
+        labels = {
+            'listing_type': 'What do you want to do?',
+            'asking_price': 'Price (optional)',
+            'description': 'Description (optional)'
+        }
+        help_texts = {
+            'listing_type': 'Pick For Sale to sell the watch, or Service Wanted if you need someone to fix it.',
+            'asking_price': 'How much you want for the watch. Leave it empty if you only need a service.',
+            'description': 'Tell people about the watch, or what needs fixing.'
+        }
 
 class ServiceRecordForm(forms.ModelForm):
     class Meta:
