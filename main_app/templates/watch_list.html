@@ -4,12 +4,22 @@
 {% block content %}
     <h1>My Watches</h1>
 
-    {% for one_watch in watches %}
-        <p>{{one_watch.brand}} {{one_watch.model}}</p>
-        <a href="/watches/{{one_watch.id}}">See Details</a>
-
+    <div class="cards">
+        {% for one_watch in watches %}
+            <div class="card-item">
+                {% if one_watch.image_url %}
+                    <img src="{{one_watch.image_url}}" alt="{{one_watch.brand}} {{one_watch.model}}">
+                {% else %}
+                    <div class="no-image">No Image</div>
+                {% endif %}
+                <div class="card-body">
+                    <h2>{{one_watch.brand}} {{one_watch.model}}</h2>
+                    <a href="/watches/{{one_watch.id}}">See Details</a>
+                </div>
+            </div>
         {% empty %}
-        <p>No Watches Yet</p>
-    {% endfor %}
+            <p>No Watches Yet</p>
+        {% endfor %}
+    </div>
 
 {% endblock content %}
