@@ -1,19 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Homepage{% endblock title %}
 
-
-
-
-{%block head%}
-{%block title%}
-<title>Homepage</title>
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/homepage.css' %}"">
-    {%endblock extra_css%}
-{%endblock title%}
-{%endblock head%}
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/homepage.css' %}">
+{% endblock head %}
 
 {% block content %}
-<h1>Welcome to the Homepage</h1>
+    <div class="hero">
+        <h1>Welcome to WatchVault</h1>
+        <p>Keep your watch collection in one place, save every service, and list your watches when you want to sell them or need a repair.</p>
+    </div>
 {% endblock content %}
