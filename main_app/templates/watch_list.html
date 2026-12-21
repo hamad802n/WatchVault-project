@@ -14,7 +14,8 @@
                 {% endif %}
                 <div class="card-body">
                     <h2>{{one_watch.brand}} {{one_watch.model}}</h2>
-                    <a href="/watches/{{one_watch.id}}">See Details</a>
+                    <p>Condition: {{one_watch.condition}}</p>
+                    <a href="/watches/{{one_watch.id}}" class="button">See Details</a>
                 </div>
             </div>
         {% empty %}

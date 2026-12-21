@@ -160,3 +160,24 @@ textarea {
     color: #5f5c56;
     background-color: #e8e5de;
 }
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 16px;
+}
+
+.card-body h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+}
+
+.card-body p {
+    margin: 0 0 8px;
+}
+
+.card-body .button {
+    margin-top: auto;
+    text-align: center;
+}
