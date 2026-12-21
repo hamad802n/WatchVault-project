@@ -46,3 +46,39 @@ nav a:hover {
 nav form {
     margin-left: auto;
 }
+
+button,
+.button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #1b1b1f;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ffffff;
+    background-color: #1b1b1f;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background-color: #44444c;
+}
+
+nav button {
+    padding: 6px 14px;
+    border-color: #ffffff;
+}
+
+.danger {
+    color: #d20c0c;
+    border-color: #d20c0c;
+    background-color: #ffffff;
+}
+
+.danger:hover {
+    color: #ffffff;
+    background-color: #d20c0c;
+}
