@@ -1,4 +1,36 @@
 {% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock title %}
+
 {% block content %}
     <h1>Welcome {{ user.username }}!</h1>
-{% endblock %}
+
+    {% if watches == 0 %}
+        <p>Start here: add your first watch. We will help you with every question.</p>
+    {% else %}
+        <p>What do you want to do today?</p>
+    {% endif %}
+
+    <div class="cards">
+        <div class="guide">
+            <h2>My Watches</h2>
+            <p>Watches saved: {{watches}}</p>
+            <a href="/watches" class="button">See My Watches</a>
+        </div>
+        <div class="guide">
+            <h2>Add a Watch</h2>
+            <p>Save a new watch to your collection.</p>
+            <a href="/watches/create" class="button">Add Watch</a>
+        </div>
+        <div class="guide">
+            <h2>Marketplace</h2>
+            <p>Your active listings: {{listings}}</p>
+            <a href="/listings" class="button">See Marketplace</a>
+        </div>
+        <div class="guide">
+            <h2>Watch Guide</h2>
+            <p>Learn the watch words in simple English.</p>
+            <a href="/guide" class="button">Read the Guide</a>
+        </div>
+    </div>
+{% endblock content %}

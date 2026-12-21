@@ -32,7 +32,9 @@ def signup(request):
 
 @login_required
 def dashboard(request):
-    return render(request, 'dashboard.html')
+    watches = Watch.objects.filter(owner=request.user).count()
+    listings = Listing.objects.filter(seller=request.user, status='active').count()
+    return render(request, 'dashboard.html',{'watches':watches,'listings':listings})
 
 
 @login_required
