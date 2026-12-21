@@ -19,7 +19,10 @@
                 </div>
             </div>
         {% empty %}
-            <p>No Watches Yet</p>
+            <div>
+                <p>No Watches Yet. Add your first one, it only takes a minute.</p>
+                <a href="/watches/create" class="button">Add Watch</a>
+            </div>
         {% endfor %}
     </div>
 
