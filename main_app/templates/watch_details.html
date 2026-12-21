@@ -37,22 +37,26 @@
         </form>
     </div>
 
-    <h2>Service History</h2>
-    <a href="/watches/{{watch.id}}/services/create">Add Service</a>
+    <div class="services">
+        <h2>Service History</h2>
+        <a href="/watches/{{watch.id}}/services/create" class="button">Add Service</a>
 
-    {% for service in services %}
-        <div>
-            <p>Date: {{service.service_date}}</p>
-            <p>Service Center: {{service.service_center}}</p>
-            <p>Cost: {{service.cost}}</p>
-            <p>Description: {{service.description}}</p>
-            <form action="/watches/{{watch.id}}/services/{{service.id}}/delete/" method='post'>
-                {% csrf_token %}
-                <button>Delete Service</button>
-            </form>
-        </div>
-    {% empty %}
-        <p>No Services Yet</p>
-    {% endfor %}
+        {% for service in services %}
+            <div>
+                <p>Date: {{service.service_date}}</p>
+                <p>Service Center: {{service.service_center}}</p>
+                {% if service.cost %}
+                    <p>Cost: {{service.cost}}</p>
+                {% endif %}
+                <p>Description: {{service.description}}</p>
+                <form action="/watches/{{watch.id}}/services/{{service.id}}/delete/" method='post'>
+                    {% csrf_token %}
+                    <button>Delete Service</button>
+                </form>
+            </div>
+        {% empty %}
+            <p>No Services Yet</p>
+        {% endfor %}
+    </div>
 
 {% endblock content %}
