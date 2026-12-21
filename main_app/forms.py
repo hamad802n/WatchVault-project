@@ -9,6 +9,26 @@ class WatchForm(forms.ModelForm):
         widgets = {
             'purchase_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d')
         }
+        labels = {
+            'reference_number': 'Reference number (optional)',
+            'case_size_mm': 'Case size in mm (optional)',
+            'case_material': 'Case material (optional)',
+            'purchase_price': 'Price you paid (optional)',
+            'purchase_date': 'Date you bought it (optional)',
+            'image_url': 'Picture link (optional)',
+            'notes': 'Notes (optional)'
+        }
+        help_texts = {
+            'brand': 'The name on the front of the watch, like Casio or Seiko.',
+            'model': 'The name of the watch, like F-91W. If you don\'t know it, write something like "black sports watch".',
+            'reference_number': 'A code usually found on the back of the watch or on its papers.',
+            'movement': 'What makes the watch run. If it uses a battery, pick Quartz. <a href="/guide/#movement" target="_blank">Help me choose</a>',
+            'case_size_mm': 'How wide the watch is, without the knob on the side.',
+            'case_material': 'What the body of the watch is made of, like steel, gold or plastic.',
+            'condition': 'How new the watch looks. <a href="/guide/#condition" target="_blank">Help me choose</a>',
+            'image_url': 'Paste a link to a picture of the watch.',
+            'notes': 'Anything you want to remember, like who gave it to you.'
+        }
 
 class ListingForm(forms.ModelForm):
     class Meta:

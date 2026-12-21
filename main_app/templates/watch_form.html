@@ -2,6 +2,7 @@
 
 {% block content %}
     <h1>{{ form.instance.pk|yesno:"Update,Add" }} Watch</h1>
+    <p>Only the brand, model, movement and condition are needed. You can add the rest later.</p>
 
     <form method='post' class="form-card">
         {% csrf_token %}
