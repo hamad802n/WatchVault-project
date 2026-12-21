@@ -27,13 +27,15 @@
         </div>
     </div>
 
-    <a href="/watches/{{watch.id}}/update">Edit Watch</a>
-    <a href="/watches/{{watch.id}}/listings/create">List This Watch</a>
+    <div class="actions">
+        <a href="/watches/{{watch.id}}/update" class="button">Edit Watch</a>
+        <a href="/watches/{{watch.id}}/listings/create" class="button">List This Watch</a>
 
-    <form action="/watches/{{watch.id}}/delete/" method='post'>
-        {% csrf_token %}
-        <button>Delete Watch</button>
-    </form>
+        <form action="/watches/{{watch.id}}/delete/" method='post'>
+            {% csrf_token %}
+            <button class="danger">Delete Watch</button>
+        </form>
+    </div>
 
     <h2>Service History</h2>
     <a href="/watches/{{watch.id}}/services/create">Add Service</a>

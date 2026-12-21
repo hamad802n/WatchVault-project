@@ -212,3 +212,10 @@ textarea {
     padding: 8px 0;
     border-bottom: 1px solid #dddad3;
 }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
