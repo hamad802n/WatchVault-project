@@ -11,5 +11,14 @@
     <div class="hero">
         <h1>Welcome to WatchVault</h1>
         <p>Keep your watch collection in one place, save every service, and list your watches when you want to sell them or need a repair.</p>
+
+        <div class="actions">
+            <a href="/listings" class="button">See Marketplace</a>
+            {% if user.is_authenticated %}
+                <a href="/watches" class="button">My Watches</a>
+            {% else %}
+                <a href="/signup" class="button">Sign Up</a>
+            {% endif %}
+        </div>
     </div>
 {% endblock content %}
