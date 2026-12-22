@@ -34,3 +34,74 @@ A user's collection is private. Other people can only see a watch when its owner
 - Forms show what went wrong and keep what you typed
 - Asks before deleting anything
 - Works on desktop, tablet and phone
+
+## Getting Started
+
+### Prerequisites
+
+Install:
+
+- Python 3.12 or newer
+- PostgreSQL
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/hamad802n/WatchVault-project.git
+cd WatchVault-project
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Create the database
+
+Open `psql` and create a database:
+
+```sql
+CREATE DATABASE watchvault;
+```
+
+### 5. Create the environment file
+
+Create `.env` in the root directory:
+
+```env
+DB_NAME=watchvault
+DB_PASSWORD=your-postgres-password
+SECRET_KEY=your-secret-key
+```
+
+The app connects as the Postgres user `postgres` on `localhost:5432`, so `DB_PASSWORD` is that user's password.
+
+### 6. Run the migrations
+
+```bash
+python manage.py migrate
+```
+
+### 7. Create an admin account (optional)
+
+```bash
+python manage.py createsuperuser
+```
+
+### 8. Start the development server
+
+```bash
+python manage.py runserver
+```
+
+Open `http://localhost:8000` in your browser.
