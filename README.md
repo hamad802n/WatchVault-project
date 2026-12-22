@@ -161,3 +161,34 @@ Uses Django's built-in `User` model.
 | `description`  | String            | Optional                             |
 | `status`       | String            | `active` or `closed`, default active |
 | `created_at`   | Date              | Generated automatically              |
+
+## User Stories
+
+1. As a visitor, I should be able to sign up with a username and password.
+2. As a user, I should be able to log in and log out.
+3. As a user, I should be able to add a watch to my collection.
+4. As a user, I should be able to see a list of all my watches.
+5. As a user, I should be able to view the full details of one of my watches.
+6. As a user, I should be able to edit a watch's details.
+7. As a user, I should be able to delete a watch.
+8. As a user, I should be able to add a picture link to a watch.
+9. As a user, I should be able to add a service record to a watch.
+10. As a user, I should be able to see the service history of a watch.
+11. As a user, I should be able to delete a service record.
+12. As a user, I should not be able to see another user's watch unless it is listed on the marketplace.
+13. As a visitor, I should be able to browse all active listings.
+14. As a user, I should be able to list one of my watches for sale or for service.
+15. As a user, I should be able to close or delete my own listing.
+16. As a beginner, I should be able to read a simple guide that explains watch terms.
+17. As a user, I should be asked to confirm before anything is deleted.
+18. As an admin, I should be able to close or delete any listing.
+19. As an admin, I should be able to manage users, watches and listings in the Django admin panel.
+
+## Entity Relationships
+
+- A **User** owns many **Watches**.
+- A **User** posts many **Listings**.
+- A **Watch** has many **ServiceRecords**.
+- A **Watch** can appear in many **Listings** over time.
+
+![WatchVault ERD](assets/erd.png)
