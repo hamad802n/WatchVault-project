@@ -105,3 +105,59 @@ python manage.py runserver
 ```
 
 Open `http://localhost:8000` in your browser.
+
+## Database Models
+
+### User
+
+Uses Django's built-in `User` model.
+
+| Field         | Type    | Rules                             |
+| ------------- | ------- | --------------------------------- |
+| `username`    | String  | Required, unique, max 150         |
+| `password`    | String  | Required, hashed                  |
+| `email`       | String  | Optional                          |
+| `is_staff`    | Boolean | Default `False`, `True` for admin |
+| `date_joined` | Date    | Generated automatically           |
+
+### Watch
+
+| Field              | Type             | Rules                                         |
+| ------------------ | ---------------- | --------------------------------------------- |
+| `owner`            | Reference (User) | Required, deleted with the user               |
+| `brand`            | String           | Required, max 80                              |
+| `model`            | String           | Required, max 80                              |
+| `reference_number` | String           | Optional, max 50                              |
+| `movement`         | String           | `automatic`, `manual`, `quartz` or `solar`    |
+| `case_size_mm`     | Number           | Optional, whole number                        |
+| `case_material`    | String           | Optional, max 50                              |
+| `purchase_price`   | Decimal          | Optional                                      |
+| `purchase_date`    | Date             | Optional                                      |
+| `condition`        | String           | `mint`, `excellent`, `good` or `fair`         |
+| `image_url`        | String           | Optional, must be a link                      |
+| `notes`            | String           | Optional                                      |
+| `created_at`       | Date             | Generated automatically                       |
+| `updated_at`       | Date             | Generated automatically                       |
+
+### ServiceRecord
+
+| Field            | Type              | Rules                            |
+| ---------------- | ----------------- | -------------------------------- |
+| `watch`          | Reference (Watch) | Required, deleted with the watch |
+| `service_date`   | Date              | Required                         |
+| `service_center` | String            | Required, max 100                |
+| `cost`           | Decimal           | Optional                         |
+| `description`    | String            | Optional                         |
+| `created_at`     | Date              | Generated automatically          |
+
+### Listing
+
+| Field          | Type              | Rules                                |
+| -------------- | ----------------- | ------------------------------------ |
+| `seller`       | Reference (User)  | Required, deleted with the user      |
+| `watch`        | Reference (Watch) | Required, deleted with the watch     |
+| `listing_type` | String            | `for-sale` or `service-wanted`       |
+| `asking_price` | Decimal           | Optional                             |
+| `description`  | String            | Optional                             |
+| `status`       | String            | `active` or `closed`, default active |
+| `created_at`   | Date              | Generated automatically              |
