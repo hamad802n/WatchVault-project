@@ -2,8 +2,13 @@
 
 
 {% block content %}
-    <h1>Marketplace</h1>
-    <p>Watches from other people. <b>For Sale</b> means you can buy it. <b>Service Wanted</b> means the owner needs someone to fix it.</p>
+    <div class="market-header">
+        <div>
+            <h1>Marketplace</h1>
+            <p>Watches from other people. <b>For Sale</b> means you can buy it. <b>Service Wanted</b> means the owner needs someone to fix it.</p>
+        </div>
+        <iframe class="clock" src="https://free.timeanddate.com/clock/iaqcuasq/n15/szw160/szh160/hocf00/hbw0/hfcc00/cf100/hnca32/fas20/facfff/fdi86/mqcfff/mqs2/mql3/mqw4/mqd70/mhcfff/mhs2/mhl3/mhw4/mhd70/mmv0/hhcfff/hhs2/hmcfff/hms2/hsv0" title="Bahrain time" frameborder="0" width="160" height="160"></iframe>
+    </div>
 
     <div class="cards">
         {% for one_listing in listings %}
