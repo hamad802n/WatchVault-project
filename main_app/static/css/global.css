@@ -308,6 +308,14 @@ textarea {
     margin-top: 0;
 }
 
+@media (min-width: 1500px) {
+    .market-header .clock {
+        position: absolute;
+        top: 98px;
+        right: 54px;
+    }
+}
+
 @media (max-width: 1100px) {
     nav {
         padding: 14px 20px;
