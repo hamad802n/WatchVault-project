@@ -192,3 +192,18 @@ Uses Django's built-in `User` model.
 - A **Watch** can appear in many **Listings** over time.
 
 ![WatchVault ERD](assets/erd.png)
+
+## Extra Stuff I Learned
+
+- **Date picker:** I learned how to turn a date field into a pop-up calendar using a form widget. [Django docs](https://docs.djangoproject.com/en/stable/ref/forms/widgets/)
+- **Form labels and hints:** I learned how to give form fields simple labels and help text. [Django docs](https://docs.djangoproject.com/en/stable/topics/forms/modelforms/)
+- **Signup form:** I learned how to build my own signup form on top of `UserCreationForm`. [Django docs](https://docs.djangoproject.com/en/stable/topics/auth/default/)
+- **Owner and admin checks:** I learned how to let users change only their own watches, and let admins (`is_staff`) manage any listing. [Django docs](https://docs.djangoproject.com/en/stable/ref/contrib/auth/)
+- **Confirm before delete:** I learned how to show a pop-up that asks before deleting something. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm)
+- **Live clock:** I learned how to add a free clock to a page with an `<iframe>`. [timeanddate.com](https://www.timeanddate.com/clocks/free.html)
+- **CSS grid:** I learned how to lay out cards and panels in a grid. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
+- **Sticky top bar:** I learned how to keep the top bar at the top of the screen. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position)
+- **Gradients:** I learned how to fade the homepage panels to dark. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient)
+- **Phone and tablet layout:** I learned how to use media queries so pages fit smaller screens. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media)
+- **Hide the bar on scroll:** I learned how to use JavaScript to hide the top bar when scrolling down and show it when scrolling up. [MDN](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+- **Watch photos:** I learned where to find free photos for the sample listings. [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Wristwatches)
